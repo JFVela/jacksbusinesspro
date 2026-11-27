@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import styled from 'styled-components'
 import { BannerCtaEmpresaWrapper, BannerCtaEmpresaInfo, BannerCtaEmpresaAccion } from '@/components/ui/BannerInicio'
+import CardAcademiaDestacada from '@/components/ui/CardAcademiaDestacada'
 import {
   Award,
   GraduationCap,
@@ -109,67 +110,42 @@ const Section2 = styled(BaseSection)`
     margin-bottom: 0.65rem;
   }
 
-  .business-card {
+  .business-card--audaces {
+    background-color: var(--bg-blanco);
+    border: 1.5px solid var(--borde-sobre-claro);
     border-radius: var(--radius-lg);
     padding: 2.25rem;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    color: var(--text-sobre-claro-cuerpo);
     box-shadow: var(--shadow-card);
     transition: var(--transition-base);
 
     &:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-card-hover);
-    }
-  }
-
-  .business-card--academia {
-    background-color: var(--bg-dominante);
-    border: 1px solid var(--borde-sobre-azul);
-    color: var(--text-sobre-azul-cuerpo);
-
-    .card-tag {
-      color: var(--text-sobre-azul-acento);
-    }
-    .card-title {
-      color: var(--text-sobre-azul-titulo);
-    }
-  }
-
-  .business-card--audaces {
-    background-color: var(--bg-blanco);
-    border: 1.5px solid var(--borde-sobre-claro);
-    color: var(--text-sobre-claro-cuerpo);
-
-    &:hover {
       border-color: var(--bg-dominante);
     }
+
     .card-tag {
+      display: block;
       color: var(--academia-acento);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
     }
+
     .card-title {
       color: var(--text-sobre-claro-titulo);
+      font-size: var(--fs-h3);
+      margin-bottom: 0.9rem;
     }
-  }
 
-  .card-tag {
-    display: block;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.35rem;
-  }
-
-  .card-title {
-    font-size: var(--fs-h3);
-    margin-bottom: 0.9rem;
-  }
-
-  @media (max-width: 575.98px) {
-    .business-card {
+    @media (max-width: 575.98px) {
       padding: 1.5rem;
     }
   }
@@ -446,42 +422,14 @@ export default function HomePage() {
           </div>
 
           <div className="row g-4 align-items-stretch">
+            {/* Tarjeta 1: Con imagen de diseñadora + degradado azul */}
             <div className="col-12 col-lg-6">
-              <div className="business-card business-card--academia">
-                <div>
-                  <IconBox
-                    $size="50px"
-                    $iconSize="26px"
-                    className="mb-3"
-                    style={{
-                      backgroundColor: 'rgba(124, 196, 250, 0.16)',
-                      border: '1px solid rgba(124, 196, 250, 0.4)',
-                      color: 'var(--text-sobre-azul-acento)',
-                    }}
-                  >
-                    <GraduationCap size={26} />
-                  </IconBox>
-
-                  <span className="card-tag">Enfoque Académico</span>
-                  <h3 className="card-title">DIGIMODA 360 ACADEMY</h3>
-                  <p className="mb-4">
-                    Especialízate en herramientas digitales aplicadas a la moda.
-                    Aprende con una metodología práctica, acompañamiento
-                    académico y acceso a tecnología durante tu formación.
-                  </p>
-                </div>
-
-                <div>
-                  <BtnOnBlue to="/academia">
-                    <span>Ver programas de especialización</span>
-                    <ArrowRight size={18} />
-                  </BtnOnBlue>
-                </div>
-              </div>
+              <CardAcademiaDestacada />
             </div>
 
+            {/* Tarjeta 2: Soluciones Audaces B2B */}
             <div className="col-12 col-lg-6">
-              <div className="business-card business-card--audaces">
+              <div className="business-card--audaces">
                 <div>
                   <IconBox
                     $size="50px"
