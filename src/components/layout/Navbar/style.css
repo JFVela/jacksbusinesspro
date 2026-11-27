@@ -6,29 +6,31 @@
   z-index: 1030;
 }
 
-/* Marca / Logo tipográfico */
+/* Marca / Logo imagen */
 .jbp-navbar__brand {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  line-height: 1.1;
+  transition: var(--transition-base);
 }
 
-.jbp-navbar__brand-title {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-  color: var(--text-sobre-azul-acento);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+.jbp-navbar__brand:hover {
+  opacity: 0.9;
 }
 
-.jbp-navbar__brand-subtitle {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-sobre-azul-cuerpo);
-  margin-top: 2px;
+.jbp-navbar__logo {
+  height: 48px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 576px) {
+  .jbp-navbar__logo {
+    height: 40px;
+    max-width: 180px;
+  }
 }
 
 /* Enlaces de navegación */

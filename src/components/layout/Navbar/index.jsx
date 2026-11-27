@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import logoJbp from '../../../assets/images/Jack-logo-inicio.png' 
 import './style.css'
 
 export default function Navbar() {
@@ -12,12 +13,13 @@ export default function Navbar() {
     <header className="sticky-top">
       <nav className="navbar navbar-expand-lg jbp-navbar" aria-label="Navegación principal">
         <div className="container">
-          {/* Logo corporativo */}
+          {/* 2. Logo corporativo con redirección a Home ("/") */}
           <Link to="/" className="jbp-navbar__brand" onClick={closeMenu}>
-            <span className="jbp-navbar__brand-title">JACKS BUSINESS PRO</span>
-            <span className="jbp-navbar__brand-subtitle">
-              DIGIMODA 360 • Audaces Perú
-            </span>
+            <img
+              src={logoJbp}
+              alt="Jacks Business Pro - DIGIMODA 360"
+              className="jbp-navbar__logo"
+            />
           </Link>
 
           {/* Botón Burger para celular y tablet */}
@@ -32,7 +34,7 @@ export default function Navbar() {
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
 
-          {/* Menú colapsable */}
+          {/* Menú colapsable (se mantiene igual) */}
           <div
             id="jbpMainNav"
             className={`collapse navbar-collapse jbp-navbar__collapse ${
@@ -88,7 +90,6 @@ export default function Navbar() {
               </li>
             </ul>
 
-            {/* Botones de acción derecha */}
             <div className="jbp-navbar__actions">
               <a
                 href="https://site2.q10.com/"
