@@ -1,0 +1,116 @@
+import { useState } from 'react'
+import { NavLink, Link } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
+import './style.css'
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const closeMenu = () => setMenuOpen(false)
+
+  return (
+    <header className="sticky-top">
+      <nav className="navbar navbar-expand-lg jbp-navbar" aria-label="Navegación principal">
+        <div className="container">
+          {/* Logo corporativo */}
+          <Link to="/" className="jbp-navbar__brand" onClick={closeMenu}>
+            <span className="jbp-navbar__brand-title">JACKS BUSINESS PRO</span>
+            <span className="jbp-navbar__brand-subtitle">
+              DIGIMODA 360 • Audaces Perú
+            </span>
+          </Link>
+
+          {/* Botón Burger para celular y tablet */}
+          <button
+            type="button"
+            className="jbp-navbar__toggler d-lg-none"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="jbpMainNav"
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          >
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+
+          {/* Menú colapsable */}
+          <div
+            id="jbpMainNav"
+            className={`collapse navbar-collapse jbp-navbar__collapse ${
+              menuOpen ? 'show' : ''
+            }`}
+          >
+            <ul className="navbar-nav mx-auto jbp-navbar__nav">
+              <li className="nav-item">
+                <NavLink
+                  to="/"
+                  end
+                  className="nav-link jbp-navbar__link"
+                  onClick={closeMenu}
+                >
+                  Inicio
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink
+                  to="/nosotros"
+                  className="nav-link jbp-navbar__link"
+                  onClick={closeMenu}
+                >
+                  Nosotros
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink
+                  to="/academia"
+                  className="nav-link jbp-navbar__link"
+                  onClick={closeMenu}
+                >
+                  DIGIMODA 360 ACADEMY
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink
+                  to="/audaces"
+                  className="nav-link jbp-navbar__link"
+                  onClick={closeMenu}
+                >
+                  Soluciones Audaces
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink
+                  to="/contacto"
+                  className="nav-link jbp-navbar__link"
+                  onClick={closeMenu}
+                >
+                  Contacto
+                </NavLink>
+              </li>
+            </ul>
+
+            {/* Botones de acción derecha */}
+            <div className="jbp-navbar__actions">
+              <a
+                href="https://site2.q10.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="jbp-navbar__btn-preinscribir"
+                onClick={closeMenu}
+              >
+                Preinscribirme
+              </a>
+
+              <Link
+                to="/contacto"
+                className="jbp-navbar__btn-demo"
+                onClick={closeMenu}
+              >
+                Solicitar demostración
+              </Link>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+  )
+}

@@ -1,0 +1,194 @@
+
+:root {
+  /* --- 1. PALETA DE COLORES (Idéntica a tus Variables de Figma) --- */
+  --bg-dominante: #003B71;          /* Fondo principal institucional */
+  --bg-dominante-elevado: #0A4B87;  /* Tarjetas encima de #003B71 */
+  --bg-dominante-hover: #12599C;    /* Hover de tarjetas encima de #003B71 */
+  --bg-profundo: #152334;           /* Topbar y Footer */
+  --bg-alterno: #EAF0F6;            /* Secciones claras alternas */
+  --bg-blanco: #FFFFFF;             /* Tarjetas claras, Navbar y formularios */
+
+  /* Textos */
+  --text-sobre-azul-titulo: #FFFFFF;
+  --text-sobre-azul-cuerpo: #E2ECF7;
+  --text-sobre-azul-acento: #7CC4FA;
+  --text-sobre-claro-titulo: #152334;
+  --text-sobre-claro-cuerpo: #334155;
+  --text-sobre-claro-suave: #64748B;
+
+  /* Botones y Estados */
+  --btn-primario-hover: #00284D;
+  --btn-whatsapp: #16A34A;
+  --btn-whatsapp-hover: #15803D;
+  --estado-exito: #0D9488;
+  --estado-error: #DC2626;
+
+  /* Líneas de Negocio (Academia vs Audaces B2B) */
+  --academia-acento: #0284C7;
+  --academia-badge-bg: #FEF3C7;
+  --academia-badge-texto: #92400E;
+  --audaces-acento: #0EA5E9;
+  --audaces-borde: #BAE6FD;
+
+  /* Bordes y Overlays */
+  --borde-sobre-azul: #1E5B94;
+  --borde-sobre-claro: #CBD5E1;
+  --input-borde: #94A3B8;
+  --overlay-hero-foto: rgba(0, 59, 113, 0.84);
+  --overlay-oscuro-foto: rgba(21, 35, 52, 0.75);
+
+  /* --- 2. TIPOGRAFÍA Y TAMAÑOS RESPONSIVOS (Móvil -> Escritorio) --- */
+  --font-heading: "Archivo", sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+
+  --fs-h1: clamp(2rem, 3.8vw, 3.15rem);       /* 32px a 50px */
+  --fs-h2: clamp(1.6rem, 2.8vw, 2.35rem);     /* 25px a 38px */
+  --fs-h3: clamp(1.25rem, 1.9vw, 1.55rem);    /* 20px a 25px */
+  --fs-h4: 1.15rem;                           /* 18.5px */
+  --fs-lead: clamp(1.05rem, 1.3vw, 1.2rem);   /* Subtítulos destacados */
+  --fs-body: 1rem;                            /* 16px lectura estándar */
+  --fs-sm: 0.875rem;                          /* 14px etiquetas y metadatos */
+  --fs-xs: 0.75rem;                           /* 12px badges */
+
+  /* --- 3. ESPACIADOS, BORDES Y SOMBRAS --- */
+  --section-py: clamp(3rem, 6vw, 5rem);
+  --radius-sm: 0.5rem;                        /* 8px botones e inputs */
+  --radius-md: 0.75rem;                       /* 12px tarjetas */
+  --radius-lg: 1rem;                          /* 16px banners e imágenes */
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 4px 16px rgba(21, 35, 52, 0.06);
+  --shadow-card-hover: 0 12px 28px rgba(0, 59, 113, 0.12);
+  --transition-base: all 0.2s ease-in-out;
+
+  /* --- 4. SOBRESCRITURA DE VARIABLES NATIVAS DE BOOTSTRAP --- */
+  --bs-primary: #003B71;
+  --bs-primary-rgb: 0, 59, 113;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--text-sobre-claro-cuerpo);
+  --bs-body-bg: var(--bg-blanco);
+}
+
+/* =========================================================
+   REGLAS BASE Y UTILIDADES GLOBALES
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-sobre-claro-cuerpo);
+  background-color: var(--bg-blanco);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1, .h1 { font-size: var(--fs-h1); }
+h2, .h2 { font-size: var(--fs-h2); }
+h3, .h3 { font-size: var(--fs-h3); }
+h4, .h4 { font-size: var(--fs-h4); }
+
+/* Clases globales de sección para reutilizar en cualquier vista */
+.section-space {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+.bg-dominante {
+  background-color: var(--bg-dominante);
+  color: var(--text-sobre-azul-cuerpo);
+}
+
+.bg-profundo {
+  background-color: var(--bg-profundo);
+  color: var(--text-sobre-azul-cuerpo);
+}
+
+.bg-alterno {
+  background-color: var(--bg-alterno);
+  color: var(--text-sobre-claro-cuerpo);
+}
+
+/* Botones globales listos para usar junto a clases de Bootstrap */
+.btn-jbp-primary {
+  background-color: var(--bg-dominante);
+  border: 1px solid var(--bg-dominante);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.35rem;
+  transition: var(--transition-base);
+}
+
+.btn-jbp-primary:hover {
+  background-color: var(--btn-primario-hover);
+  border-color: var(--btn-primario-hover);
+  color: #FFFFFF;
+}
+
+.btn-jbp-on-blue {
+  background-color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  color: var(--bg-dominante);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 1.5rem;
+  transition: var(--transition-base);
+}
+
+.btn-jbp-on-blue:hover {
+  background-color: var(--bg-alterno);
+  color: var(--btn-primario-hover);
+}
+
+.btn-jbp-outline-blue {
+  background-color: transparent;
+  border: 1.5px solid var(--text-sobre-azul-acento);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 1.5rem;
+  transition: var(--transition-base);
+}
+
+.btn-jbp-outline-blue:hover {
+  background-color: var(--bg-dominante-elevado);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.btn-jbp-whatsapp {
+  background-color: var(--btn-whatsapp);
+  border: 1px solid var(--btn-whatsapp);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.35rem;
+  transition: var(--transition-base);
+}
+
+.btn-jbp-whatsapp:hover {
+  background-color: var(--btn-whatsapp-hover);
+  border-color: var(--btn-whatsapp-hover);
+  color: #FFFFFF;
+}

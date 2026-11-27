@@ -1,0 +1,176 @@
+.jbp-navbar {
+  background-color: var(--bg-dominante);
+  border-bottom: 1px solid var(--borde-sobre-azul);
+  padding: 0.85rem 0;
+  box-shadow: 0 4px 20px rgba(0, 20, 45, 0.22);
+  z-index: 1030;
+}
+
+/* Marca / Logo tipográfico */
+.jbp-navbar__brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.jbp-navbar__brand-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  color: var(--text-sobre-azul-acento);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.jbp-navbar__brand-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-sobre-azul-cuerpo);
+  margin-top: 2px;
+}
+
+/* Enlaces de navegación */
+.jbp-navbar__nav {
+  gap: 0.35rem;
+}
+
+.jbp-navbar__link {
+  position: relative;
+  color: var(--text-sobre-azul-titulo) !important;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.96rem;
+  padding: 0.5rem 0.75rem !important;
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.jbp-navbar__link:hover {
+  color: var(--text-sobre-azul-acento) !important;
+}
+
+/* Estado activo con línea inferior celeste como en Figma */
+.jbp-navbar__link.active {
+  color: var(--text-sobre-azul-acento) !important;
+}
+
+@media (min-width: 992px) {
+  .jbp-navbar__link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.15rem;
+    height: 2px;
+    background-color: var(--text-sobre-azul-acento);
+    border-radius: 2px;
+  }
+}
+
+/* Botones CTA del Navbar */
+.jbp-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.jbp-navbar__btn-preinscribir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.52rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--text-sobre-azul-acento);
+  color: var(--text-sobre-azul-acento);
+  background-color: transparent;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.jbp-navbar__btn-preinscribir:hover {
+  background-color: var(--bg-dominante-elevado);
+  border-color: var(--text-sobre-azul-titulo);
+  color: var(--text-sobre-azul-titulo);
+}
+
+.jbp-navbar__btn-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-sobre-azul-titulo);
+  background-color: transparent;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.jbp-navbar__btn-demo:hover {
+  background-color: var(--bg-dominante-elevado);
+  color: var(--text-sobre-azul-acento);
+}
+
+/* Botón Hamburguesa (Móvil y Tablet) */
+.jbp-navbar__toggler {
+  border: 1.5px solid rgba(124, 196, 250, 0.45);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-dominante-elevado);
+  color: var(--text-sobre-azul-titulo);
+  padding: 0.42rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.jbp-navbar__toggler:hover,
+.jbp-navbar__toggler:focus {
+  border-color: var(--text-sobre-azul-acento);
+  background-color: var(--bg-dominante-hover);
+  outline: none;
+}
+
+/* Adaptación del menú desplegado en Tablet y Celular (< 992px) */
+@media (max-width: 991.98px) {
+  .jbp-navbar__collapse {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--borde-sobre-azul);
+  }
+
+  .jbp-navbar__link {
+    padding: 0.65rem 0.5rem !important;
+    border-radius: var(--radius-sm);
+  }
+
+  .jbp-navbar__link.active {
+    background-color: var(--bg-dominante-elevado);
+    padding-left: 0.85rem !important;
+  }
+
+  .jbp-navbar__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borde-sobre-azul);
+  }
+
+  .jbp-navbar__btn-demo {
+    background-color: var(--bg-blanco);
+    color: var(--bg-dominante);
+  }
+
+  .jbp-navbar__btn-demo:hover {
+    background-color: var(--bg-alterno);
+    color: var(--btn-primario-hover);
+  }
+}

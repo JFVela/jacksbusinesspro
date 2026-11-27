@@ -1,0 +1,130 @@
+.jbp-footer {
+  background-color: var(--bg-profundo);
+  color: var(--text-sobre-azul-cuerpo);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin-top: auto;
+}
+
+/* Columna 1: Marca e información legal de empresa */
+.jbp-footer__brand {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-sobre-azul-titulo);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.jbp-footer__info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: rgba(226, 236, 247, 0.85);
+}
+
+/* Títulos de columnas 2 y 3 */
+.jbp-footer__title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-sobre-azul-titulo);
+  margin-bottom: 0.95rem;
+}
+
+/* Enlaces verticales */
+.jbp-footer__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.jbp-footer__link {
+  color: rgba(226, 236, 247, 0.85);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: inline-block;
+  transition: var(--transition-base);
+}
+
+.jbp-footer__link:hover {
+  color: var(--text-sobre-azul-acento);
+  transform: translateX(3px);
+}
+
+/* Botón Libro de Reclamaciones */
+.jbp-footer__reclamaciones-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background-color: transparent;
+  color: var(--text-sobre-azul-titulo);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-base);
+}
+
+.jbp-footer__reclamaciones-btn:hover {
+  background-color: var(--bg-dominante);
+  border-color: var(--text-sobre-azul-acento);
+  color: var(--text-sobre-azul-titulo);
+}
+
+/* Barra inferior: Copyright + Redes + Admin */
+.jbp-footer__divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.jbp-footer__copyright {
+  font-size: 0.82rem;
+  color: rgba(226, 236, 247, 0.72);
+  margin: 0;
+}
+
+.jbp-footer__social-link {
+  color: rgba(226, 236, 247, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-base);
+}
+
+.jbp-footer__social-link:hover {
+  color: var(--text-sobre-azul-acento);
+  transform: translateY(-2px);
+}
+
+.jbp-footer__admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(226, 236, 247, 0.85);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: var(--transition-base);
+}
+
+.jbp-footer__admin-link:hover {
+  color: var(--text-sobre-azul-acento);
+}
