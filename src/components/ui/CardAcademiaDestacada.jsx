@@ -1,8 +1,9 @@
 import styled from 'styled-components'
-import { GraduationCap, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { LazyLoadImage } from 'react-lazy-load-image-component'
-import { IconBox, BtnOnBlue } from '@/components/ui/StyledElements'
-import academiaImg from '@/assets/images/academia-card.png'
+import { BtnOnBlue } from '@/components/ui/StyledElements'
+import academiaImg from '@/assets/images/academia-card.webp'
+import logoAcademia from '@/assets/images/Digimoda-360-logo.webp'
 
 const CardWrapper = styled.article`
   position: relative;
@@ -60,6 +61,34 @@ const CardWrapper = styled.article`
     z-index: 2;
   }
 
+  /* Logo superior derecha casi al borde con padding solo a izq. y der. */
+  .academia-top-logo {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-radius: var(--radius-sm, 8px);
+    box-shadow: 0 6px 18px rgba(7, 20, 38, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+
+    img {
+      display: block;
+      height: 70px;
+      width: auto;
+      max-width: 145px;
+      object-fit: contain;
+    }
+  }
+
   /* Contenedor de la foto PNG abajo a la derecha */
   .academia-bg-photo {
     position: absolute;
@@ -101,20 +130,11 @@ const CardWrapper = styled.article`
     justify-content: space-between;
   }
 
-  .card-tag {
-    display: block;
-    color: var(--text-sobre-azul-acento);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.35rem;
-  }
-
   .card-title {
     color: var(--text-sobre-azul-titulo);
     font-size: var(--fs-h3);
     margin-bottom: 0.85rem;
+    padding-right: 1.5rem;
   }
 
   .card-desc {
@@ -133,11 +153,16 @@ const CardWrapper = styled.article`
       width: 60%;
       opacity: 0.85;
     }
+    .academia-top-logo img {
+      height: 32px;
+      max-width: 130px;
+    }
   }
 
-  /* Móvil: texto al 100% y degradado más cubriente para que no estorbe la foto */
+  /* Móvil: texto al 100%, espacio arriba para que el logo no tape el título */
   @media (max-width: 575.98px) {
     padding: 1.5rem;
+    padding-top: 3.6rem;
     min-height: auto;
 
     &::after {
@@ -149,6 +174,18 @@ const CardWrapper = styled.article`
       );
     }
 
+    .academia-top-logo {
+      top: 0.75rem;
+      right: 0.75rem;
+      padding-left: 0.55rem;
+      padding-right: 0.55rem;
+
+      img {
+        height: 28px;
+        max-width: 115px;
+      }
+    }
+
     .academia-bg-photo {
       width: 85%;
       height: 75%;
@@ -158,12 +195,26 @@ const CardWrapper = styled.article`
     .academia-content {
       max-width: 100%;
     }
+
+    .card-title {
+      padding-right: 0;
+    }
   }
 `
 
 export default function CardAcademiaDestacada() {
   return (
     <CardWrapper>
+      {/* Logo superior derecha */}
+      <div className="academia-top-logo" aria-hidden="true">
+        <img
+          src={logoAcademia}
+          alt="DIGIMODA 360 ACADEMY"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
       {/* Imagen PNG posicionada al fondo derecho */}
       <div className="academia-bg-photo" aria-hidden="true">
         <LazyLoadImage
@@ -177,21 +228,7 @@ export default function CardAcademiaDestacada() {
       {/* Contenido legible sobre el degradado azul */}
       <div className="academia-content">
         <div>
-          <IconBox
-            $size="50px"
-            $iconSize="26px"
-            className="mb-3"
-            style={{
-              backgroundColor: 'rgba(124, 196, 250, 0.16)',
-              border: '1px solid rgba(124, 196, 250, 0.42)',
-              color: 'var(--text-sobre-azul-acento)',
-            }}
-          >
-            <GraduationCap size={26} />
-          </IconBox>
-
-          <span className="card-tag">Enfoque Académico</span>
-          <h3 className="card-title">DIGIMODA 360 ACADEMY</h3>
+          <h3 className="card-title">Especialízate en PATRONAJE DIGITAL</h3>
           <p className="card-desc">
             Especialízate en herramientas digitales aplicadas a la moda. Aprende
             con una metodología práctica, acompañamiento académico y acceso a

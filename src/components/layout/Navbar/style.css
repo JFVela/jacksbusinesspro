@@ -1,5 +1,5 @@
 .jbp-navbar {
-  background-color: var(--bg-dominante);
+  background-color: var(--bg-dominante-hover);
   border-bottom: 1px solid var(--borde-sobre-azul);
   padding: 0.85rem 0;
   box-shadow: 0 4px 20px rgba(0, 20, 45, 0.22);

@@ -1,7 +1,7 @@
 import styled, { keyframes } from 'styled-components'
 import { LazyLoadImage } from 'react-lazy-load-image-component'
 import 'react-lazy-load-image-component/src/effects/opacity.css'
-import heroInicioImg from '@/assets/images/hero-inicio.jpg'
+import heroInicioImg from '@/assets/images/hero-inicio.webp'
 
 const floatSlow = keyframes`
   0%, 100% { transform: translateY(0); }

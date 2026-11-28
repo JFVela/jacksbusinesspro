@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import logoJbp from '../../../assets/images/Jack-logo-inicio.png' 
+import logoJbp from '../../../assets/images/Jack-logo-inicio.webp'
 import './style.css'
 
 export default function Navbar() {
@@ -13,16 +13,17 @@ export default function Navbar() {
     <header className="sticky-top">
       <nav className="navbar navbar-expand-lg jbp-navbar" aria-label="Navegación principal">
         <div className="container">
-          {/* 2. Logo corporativo con redirección a Home ("/") */}
           <Link to="/" className="jbp-navbar__brand" onClick={closeMenu}>
             <img
               src={logoJbp}
               alt="Jacks Business Pro - DIGIMODA 360"
               className="jbp-navbar__logo"
+              width="143"
+              height="48"
+              decoding="async"
+              fetchPriority="high"
             />
           </Link>
-
-          {/* Botón Burger para celular y tablet */}
           <button
             type="button"
             className="jbp-navbar__toggler d-lg-none"
@@ -37,9 +38,8 @@ export default function Navbar() {
           {/* Menú colapsable (se mantiene igual) */}
           <div
             id="jbpMainNav"
-            className={`collapse navbar-collapse jbp-navbar__collapse ${
-              menuOpen ? 'show' : ''
-            }`}
+            className={`collapse navbar-collapse jbp-navbar__collapse ${menuOpen ? 'show' : ''
+              }`}
           >
             <ul className="navbar-nav mx-auto jbp-navbar__nav">
               <li className="nav-item">

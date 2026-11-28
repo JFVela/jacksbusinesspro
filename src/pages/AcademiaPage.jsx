@@ -27,9 +27,9 @@ import {
   BtnWhatsapp,
 } from '@/components/ui/StyledElements'
 
-import heroBgImg from '@/assets/images/academia-hero-bg.jpg'
-import aulaCardImg from '@/assets/images/academia-aula.jpg'
-import certCardImg from '@/assets/images/academia-certificado.jpg'
+import heroBgImg from '@/assets/images/academia-hero-bg.webp'
+import aulaCardImg from '@/assets/images/academia-aula.webp'
+import certCardImg from '@/assets/images/academia-certificado.webp'
 
 /* =========================================================
    SECTION 1: BANNER HERO CON IMAGEN DE FONDO + PILARES

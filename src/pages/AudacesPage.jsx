@@ -24,8 +24,8 @@ import {
   BtnWhatsapp,
 } from '@/components/ui/StyledElements'
 import ImagenInicio from '@/components/ui/ImagenInicio'
-import ImagenHeroAudaces from '@/assets/images/audaces-hero.png'
-import ImagenAcademia from '@/assets/images/audaces-capacitacion.png'
+import ImagenHeroAudaces from '@/assets/images/audaces-hero.webp'
+import ImagenAcademia from '@/assets/images/audaces-capacitacion.webp'
 
 /* Helper para generar enlaces directos de WhatsApp por cada necesidad */
 const WHATSAPP_NUMBER = '51931807782'

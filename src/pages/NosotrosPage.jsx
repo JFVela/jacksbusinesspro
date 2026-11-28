@@ -25,7 +25,7 @@ import ImagenInicio from '@/components/ui/ImagenInicio'
 /* =========================================================
    IMÁGENES TEMPORALES (Reemplazar aquí cuando lleguen las reales)
    ========================================================= */
-import placeholderGeneralImg from '@/assets/images/hero-inicio.jpg'
+import placeholderGeneralImg from '@/assets/images/hero-inicio.webp'
 
 /* =========================================================
    SECTION 1: QUIÉNES SOMOS (Texto + Imagen lateral)
