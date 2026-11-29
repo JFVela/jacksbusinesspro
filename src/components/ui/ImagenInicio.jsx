@@ -1,7 +1,7 @@
 import styled, { keyframes } from 'styled-components'
 import { LazyLoadImage } from 'react-lazy-load-image-component'
 import 'react-lazy-load-image-component/src/effects/opacity.css'
-import heroInicioImg from '@/assets/images/hero-inicio.webp'
+import defaultFrameImg from '@/assets/images/hero-inicio.webp'
 
 const floatSlow = keyframes`
   0%, 100% { transform: translateY(0); }
@@ -48,7 +48,6 @@ const FrameWrapper = styled.div`
     background-color: var(--bg-profundo);
     overflow: hidden;
 
-    /* Asegura que el wrapper de LazyLoadImage ocupe el 100% sin deformarse */
     .lazy-load-image-background {
       width: 100% !important;
       height: 100% !important;
@@ -58,8 +57,8 @@ const FrameWrapper = styled.div`
     img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center;
+      object-fit: ${({ $fit }) => $fit};
+      object-position: ${({ $position }) => $position};
       display: block;
       transition: transform 0.45s ease;
     }
@@ -79,28 +78,43 @@ const FrameWrapper = styled.div`
   }
 `
 
-export default function ImagenInicio({
-  src = heroInicioImg,
-  alt = 'Diseño de moda digital y patronaje CAD en laboratorio',
+export default function MarcoVisualUniversal({
+  image,
+  src,
+  alt = 'Vista visual de soluciones y formación textil',
   caption = 'Moldes • Tizado • Digitalización',
   floating = true,
   eager = false,
+  fit = 'cover',
+  position = 'center',
+  showTopBar = true,
+  className = '',
 }) {
+  const resolvedImage = image ?? src ?? defaultFrameImg
+
   return (
-    <FrameWrapper $floating={floating}>
-      <div className="cad-frame__top">
-        <div className="cad-frame__dots">
-          <span />
-          <span />
-          <span />
+    <FrameWrapper
+      $floating={floating}
+      $fit={fit}
+      $position={position}
+      className={className}
+    >
+      {showTopBar && (
+        <div className="cad-frame__top">
+          <div className="cad-frame__dots">
+            <span />
+            <span />
+            <span />
+          </div>
+          <span>{caption}</span>
+          <span style={{ width: 28 }} />
         </div>
-        <span>{caption}</span>
-        <span style={{ width: 28 }} />
-      </div>
+      )}
 
       <div className="cad-frame__media">
         <LazyLoadImage
-          src={src}
+          key={resolvedImage}
+          src={resolvedImage}
           alt={alt}
           effect="opacity"
           visibleByDefault={eager}

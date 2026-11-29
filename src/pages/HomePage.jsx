@@ -2,6 +2,7 @@ import { useState } from 'react'
 import styled from 'styled-components'
 import { BannerCtaEmpresaWrapper, BannerCtaEmpresaInfo, BannerCtaEmpresaAccion } from '@/components/ui/BannerInicio'
 import CardAcademiaDestacada from '@/components/ui/CardAcademiaDestacada'
+import CardAudacesDestacada from '@/components/ui/CardAudacesDestacada'
 import {
   Award,
   GraduationCap,
@@ -27,7 +28,9 @@ import {
   BtnActionOnBlue,
   BtnWhatsapp,
 } from '@/components/ui/StyledElements'
-import ImagenInicio from '@/components/ui/ImagenInicio'
+import MarcoVisualUniversal from '@/components/ui/ImagenInicio'
+import heroInicioImg from '@/assets/images/hero-inicio.webp'
+import heroDemostracion from '@/assets/images/Imagen-Demostracion.webp'
 
 /* =========================================================
    SECTION 1: HERO PRINCIPAL + FRANJA INFERIOR DE CONFIANZA
@@ -377,7 +380,12 @@ export default function HomePage() {
             </div>
 
             <div className="col-12 col-lg-5">
-              <ImagenInicio eager />
+              <MarcoVisualUniversal
+                image={heroInicioImg}
+                alt="Diseño de moda digital y patronaje CAD en laboratorio"
+                caption="Moldes • Tizado • Digitalización"
+                eager
+              />
             </div>
           </div>
         </Contenedor>
@@ -422,47 +430,14 @@ export default function HomePage() {
           </div>
 
           <div className="row g-4 align-items-stretch">
-            {/* Tarjeta 1: Con imagen de diseñadora + degradado azul */}
+            {/* Tarjeta 1: DIGIMODA 360 ACADEMY */}
             <div className="col-12 col-lg-6">
               <CardAcademiaDestacada />
             </div>
 
             {/* Tarjeta 2: Soluciones Audaces B2B */}
             <div className="col-12 col-lg-6">
-              <div className="business-card--audaces">
-                <div>
-                  <IconBox
-                    $size="50px"
-                    $iconSize="26px"
-                    className="mb-3"
-                    style={{
-                      backgroundColor: 'var(--bg-alterno)',
-                      border: '1px solid var(--audaces-borde)',
-                      color: 'var(--bg-dominante)',
-                    }}
-                  >
-                    <Layers size={26} />
-                  </IconBox>
-
-                  <span className="card-tag">Enfoque B2B Corporativo</span>
-                  <h3 className="card-title">
-                    Audaces | Distribuidor autorizado en Perú
-                  </h3>
-                  <p className="mb-4">
-                    Digitaliza el desarrollo de prendas, el patronaje y la
-                    preparación de la producción con soluciones tecnológicas
-                    para el sector moda. Recibe orientación comercial para
-                    identificar las herramientas adecuadas para tu operación.
-                  </p>
-                </div>
-
-                <div>
-                  <BtnPrimary to="/audaces">
-                    <span>Solicitar asesoría o demostración</span>
-                    <ArrowRight size={18} />
-                  </BtnPrimary>
-                </div>
-              </div>
+              <CardAudacesDestacada />
             </div>
           </div>
         </Contenedor>
@@ -475,9 +450,11 @@ export default function HomePage() {
         <Contenedor>
           <div className="row align-items-center g-4 g-lg-5">
             <div className="col-12 col-lg-5 order-2 order-lg-1">
-              <ImagenInicio
-                floating={false}
-                caption="Capacitación Práctica • Software Audaces"
+              <MarcoVisualUniversal
+                image={heroDemostracion}
+                alt="Diseño de moda digital y patronaje CAD en laboratorio"
+                caption="Moldes • Tizado • Digitalización"
+                eager
               />
             </div>
 

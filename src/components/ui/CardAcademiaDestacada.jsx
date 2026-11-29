@@ -205,7 +205,6 @@ const CardWrapper = styled.article`
 export default function CardAcademiaDestacada() {
   return (
     <CardWrapper>
-      {/* Logo superior derecha */}
       <div className="academia-top-logo" aria-hidden="true">
         <img
           src={logoAcademia}
@@ -215,7 +214,6 @@ export default function CardAcademiaDestacada() {
         />
       </div>
 
-      {/* Imagen PNG posicionada al fondo derecho */}
       <div className="academia-bg-photo" aria-hidden="true">
         <LazyLoadImage
           src={academiaImg}
@@ -225,7 +223,6 @@ export default function CardAcademiaDestacada() {
         />
       </div>
 
-      {/* Contenido legible sobre el degradado azul */}
       <div className="academia-content">
         <div>
           <h3 className="card-title">Especialízate en PATRONAJE DIGITAL</h3>

@@ -201,10 +201,10 @@ export function ContactInfoCard() {
           <div>
             <span className="info-label">Correo electrónico</span>
             <a
-              href="mailto:contacto@digimoda360.com"
+              href="mailto:Info@digimoda360.com"
               className="info-value fw-semibold"
             >
-              contacto@digimoda360.com
+              Info@digimoda360.com
             </a>
           </div>
         </div>
@@ -434,7 +434,7 @@ export function ContactSocialCard() {
     {
       nombre: 'Facebook',
       usuario: '@digimoda360',
-      url: 'https://www.facebook.com',
+      url: 'https://www.facebook.com/digimoda360',
       svg: (
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.7V22h3.3z" />
@@ -444,7 +444,7 @@ export function ContactSocialCard() {
     {
       nombre: 'Instagram',
       usuario: '@digimoda360.pe',
-      url: 'https://www.instagram.com',
+      url: 'https://www.instagram.com/digimoda_360',
       svg: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -456,7 +456,7 @@ export function ContactSocialCard() {
     {
       nombre: 'TikTok',
       usuario: '@digimoda360',
-      url: 'https://www.tiktok.com',
+      url: 'https://www.tiktok.com/@digimoda360',
       svg: (
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z" />
@@ -706,7 +706,7 @@ export function ContactFormCard() {
 
     try {
       const response = await fetch(
-        'https://formsubmit.co/ajax/contacto@digimoda360.com',
+        'https://formsubmit.co/ajax/Info@digimoda360.com',
         {
           method: 'POST',
           headers: {
@@ -767,14 +767,14 @@ export function ContactFormCard() {
             <p className="mb-0">
               Por favor intenta nuevamente o escríbenos directo a{' '}
               <a
-                href={`mailto:contacto@digimoda360.com?subject=${encodeURIComponent(
+                href={`mailto:Info@digimoda360.com?subject=${encodeURIComponent(
                   formData.necesidad
                 )}&body=${encodeURIComponent(
                   `Nombre: ${formData.nombre}\nTeléfono: ${formData.telefono}\nCiudad: ${formData.ciudad}\n\n${formData.mensaje}`
                 )}`}
                 className="fw-bold text-decoration-underline"
               >
-                contacto@digimoda360.com
+                Info@digimoda360.com
               </a>
               .
             </p>

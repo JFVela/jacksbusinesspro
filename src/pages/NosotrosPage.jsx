@@ -20,12 +20,12 @@ import {
   BtnPrimary,
   BtnWhatsapp,
 } from '@/components/ui/StyledElements'
-import ImagenInicio from '@/components/ui/ImagenInicio'
-
-/* =========================================================
-   IMÁGENES TEMPORALES (Reemplazar aquí cuando lleguen las reales)
-   ========================================================= */
-import placeholderGeneralImg from '@/assets/images/hero-inicio.webp'
+import MarcoVisualUniversal from '@/components/ui/ImagenInicio'
+import NosotrosHero from '@/assets/images/Nosotros-hero.webp'
+import placeholderGeneralImg from '@/assets/images/Nosotros-hero.webp'
+import gamarra from '@/assets/images/Oficina-gamarra.webp'
+import tizado from '@/assets/images/Tizado.webp'
+import ambienteCapacitacion from '@/assets/images/Ambiente.webp'
 
 /* =========================================================
    SECTION 1: QUIÉNES SOMOS (Texto + Imagen lateral)
@@ -377,17 +377,17 @@ export default function NosotrosPage() {
 
   const galeriaEspacios = [
     {
-      imagen: placeholderGeneralImg,
+      imagen: gamarra,
       titulo: 'Oficina en Gamarra',
       desc: 'Atención comercial y asesoría personalizada en Golden Plaza, piso 14, La Victoria.',
     },
     {
-      imagen: placeholderGeneralImg,
+      imagen: tizado,
       titulo: 'Tizado en software',
       desc: 'Optimización digital de corte y aprovechamiento textil mediante soluciones Audaces.',
     },
     {
-      imagen: placeholderGeneralImg,
+      imagen: ambienteCapacitacion,
       titulo: 'Ambiente de capacitación',
       desc: 'Formación práctica guiada para patronistas, equipos de taller y estudiantes.',
     },
@@ -447,10 +447,11 @@ export default function NosotrosPage() {
             </div>
 
             <div className="col-12 col-lg-6 about-media-box">
-              <ImagenInicio
-                eager
-                src={placeholderGeneralImg}
+              <MarcoVisualUniversal
+                image={NosotrosHero}
+                alt="Jacks Business Pro • Tecnología y Formación Textil"
                 caption="Jacks Business Pro • Tecnología y Formación Textil"
+                eager
               />
             </div>
           </div>
