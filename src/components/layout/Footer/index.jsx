@@ -76,7 +76,7 @@ export default function Footer({ onOpenLegal, onOpenReclamaciones }) {
             <h2 className="jbp-footer__brand">JACKS BUSINESS PRO</h2>
             <ul className="jbp-footer__info-list">
               <li>Jacks Business Pro E.I.R.L.</li>
-              <li>RUC: 20XXXXXXXXX (Pendiente de validación)</li>
+              <li>RUC: 20613726692</li>
               <li>DIGIMODA 360 ACADEMY</li>
               <li>Distribuidor autorizado Audaces en Perú</li>
             </ul>
