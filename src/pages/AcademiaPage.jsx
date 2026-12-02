@@ -722,8 +722,8 @@ export default function AcademiaPage() {
 
               {/* Descarga directa del PDF alojado en public/docs/ */}
               <BtnDownloadPdf
-                href="/docs/brochure-patronaje-audaces.pdf"
-                download="Brochure-Patronaje-Digital-Audaces.pdf"
+                href="/docs/Brochure-Digimoda.pdf"
+                download="Brochure DIGIMODA 360 ACADEMY.pdf"
               >
                 <Download />
                 <span>Descargar brochure</span>
