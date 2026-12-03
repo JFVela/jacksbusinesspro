@@ -14,6 +14,7 @@ import {
   TrendingUp,
   GraduationCap,
 } from 'lucide-react'
+import { FaWhatsapp } from "react-icons/fa";
 
 import {
   Contenedor,
@@ -591,7 +592,7 @@ export default function AudacesPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MessageCircle size={18} />
+                  <FaWhatsapp size={18} />
                   <span>Consultar capacitación para mi equipo</span>
                 </BtnWhatsapp>
 
@@ -669,7 +670,7 @@ export default function AudacesPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle size={18} />
+                <FaWhatsapp size={18} />
                 <span>Hablar con un asesor</span>
               </BtnWhatsapp>
             </div>

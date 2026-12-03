@@ -92,7 +92,7 @@ export default function Navbar() {
 
             <div className="jbp-navbar__actions">
               <a
-                href="https://site2.q10.com/"
+                href="https://DIGIMODA360.q10.com/Preinscripcion"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="jbp-navbar__btn-preinscribir"

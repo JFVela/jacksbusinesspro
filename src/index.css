@@ -192,3 +192,17 @@ h4, .h4 { font-size: var(--fs-h4); }
   border-color: var(--btn-whatsapp-hover);
   color: #FFFFFF;
 }
+
+@media print {
+  header,
+  nav,
+  footer,
+  .jbp-footer,
+  button {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+}

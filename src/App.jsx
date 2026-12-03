@@ -14,6 +14,10 @@ import ProgramaDetallePage from '@/pages/ProgramaDetallePage'
 import AudacesPage from '@/pages/AudacesPage'
 import ContactoPage from '@/pages/ContactoPage'
 
+import PrivacidadPage from './pages/PrivacidadPage';
+import TerminosPage from './pages/TerminosPage';
+import LibroReclamacionesPage from './pages/LibroReclamacionesPage';
+
 function ScrollToTop() {
   const { pathname } = useLocation()
 
@@ -39,6 +43,10 @@ export default function App() {
           <Route path="/academia/:slug" element={<ProgramaDetallePage />} />
           <Route path="/audaces" element={<AudacesPage />} />
           <Route path="/contacto" element={<ContactoPage />} />
+
+          <Route path="/politicas-de-privacidad" element={<PrivacidadPage />} />
+          <Route path="/terminos-y-condiciones" element={<TerminosPage />} />
+          <Route path="/libro-de-reclamaciones" element={<LibroReclamacionesPage />} />
 
           {/* Cualquier ruta desconocida redirige al Inicio */}
           <Route path="*" element={<Navigate to="/" replace />} />

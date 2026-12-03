@@ -17,6 +17,11 @@ import {
   ArrowRight,
   BookOpen,
 } from 'lucide-react'
+import { FaWhatsapp } from "react-icons/fa";
+import Modal from '@/components/ui/Modal'
+import RutaModulosAcademia, {
+  PROGRAMA_ACADEMIA_DATA,
+} from '@/components/ui/RutaModulosAcademia'
 
 import {
   Contenedor,
@@ -531,13 +536,13 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MessageCircle size={18} />
+                  <FaWhatsapp size={18} />
                   <span>Consultar capacitación</span>
                 </BtnWhatsapp>
 
                 <BtnActionOnBlue type="button" onClick={() => setModalOpen(true)}>
                   <BookOpen size={18} />
-                  <span>Ver programas</span>
+                  <span>Plan Curricular</span>
                 </BtnActionOnBlue>
               </div>
 
@@ -609,7 +614,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle size={18} />
+                <FaWhatsapp size={18} />
                 <span>Contáctanos por WhatsApp</span>
               </BtnWhatsapp>
             </BannerCtaEmpresaAccion>
@@ -618,42 +623,50 @@ export default function HomePage() {
       </Section4>
 
       {/* =====================================================
-          MODAL INFORMATIVO
+          MODAL DE MALLA CURRICULAR (ROADMAP)
           ===================================================== */}
-      {modalOpen && (
-        <>
-          <div
-            className="modal-backdrop fade show"
-            onClick={() => setModalOpen(false)}
-          />
-          <div
-            className="modal fade show d-block"
-            tabIndex="-1"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="home-info-modal-title"
+      <Modal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        size="xl"
+        noPadding
+        ariaId="home-programa-modal-title"
+        badge={
+          <span
+            className="badge rounded-pill"
+            style={{
+              backgroundColor: 'var(--academia-badge-bg)',
+              color: 'var(--academia-badge-texto)',
+              fontWeight: 700,
+            }}
           >
-            <div className="modal-dialog modal-dialog-centered" role="document">
-              <div className="modal-content">
-                <div className="modal-header">
-                  <h5 className="modal-title" id="home-info-modal-title">
-                    Hola
-                  </h5>
-                  <button
-                    type="button"
-                    className="btn-close"
-                    aria-label="Cerrar"
-                    onClick={() => setModalOpen(false)}
-                  />
-                </div>
-                <div className="modal-body">
-                  <p className="mb-0">Más adelante se terminará.</p>
-                </div>
-              </div>
-            </div>
+            {PROGRAMA_ACADEMIA_DATA.academia}
+          </span>
+        }
+        title={PROGRAMA_ACADEMIA_DATA.titulo}
+        subtitle={PROGRAMA_ACADEMIA_DATA.resumen}
+        headerExtra={
+          <div className="d-flex flex-wrap gap-2">
+            {PROGRAMA_ACADEMIA_DATA.badges.map((item) => (
+              <span
+                key={item}
+                className="badge rounded-pill"
+                style={{
+                  backgroundColor: 'var(--bg-dominante-elevado)',
+                  border: '1px solid var(--borde-sobre-azul)',
+                  color: 'var(--text-sobre-azul-titulo)',
+                  padding: '0.4rem 0.85rem',
+                  fontSize: '0.8rem',
+                }}
+              >
+                {item}
+              </span>
+            ))}
           </div>
-        </>
-      )}
+        }
+      >
+        <RutaModulosAcademia onCloseModal={() => setModalOpen(false)} />
+      </Modal>
     </>
   )
 }

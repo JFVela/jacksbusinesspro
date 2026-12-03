@@ -7,8 +7,7 @@ import {
   FlaskConical,
   Download,
   ArrowRight,
-  Clock,
-  Calendar,
+  GraduationCap,
   Award,
   ExternalLink,
   Sparkles,
@@ -17,6 +16,7 @@ import {
   MessageCircle,
 } from 'lucide-react'
 import { LazyLoadImage } from 'react-lazy-load-image-component'
+import { FaWhatsapp } from "react-icons/fa";
 
 import {
   Contenedor,
@@ -30,6 +30,7 @@ import {
 import heroBgImg from '@/assets/images/academia-hero-bg.webp'
 import aulaCardImg from '@/assets/images/academia-aula.webp'
 import certCardImg from '@/assets/images/academia-certificado.webp'
+import { Certificate } from 'lucide-react'
 
 /* =========================================================
    SECTION 1: BANNER HERO CON IMAGEN DE FONDO + PILARES
@@ -685,10 +686,9 @@ export default function AcademiaPage() {
               patronaje digital.
             </p>
           </div>
-
           <div className="program-card">
             <div>
-              <span className="program-badge">Inscripciones abiertas</span>
+              <span className="program-badge">Programa de especialización</span>
 
               <h3 className="program-title">
                 Especialización en Patronaje Digital con Audaces
@@ -703,16 +703,16 @@ export default function AcademiaPage() {
 
               <div className="program-meta">
                 <span className="meta-item">
-                  <Clock />
-                  <span>Duración: 3 meses (90 horas)</span>
+                  <Video className="icon" />
+                  <span>Clases en vivo</span>
                 </span>
                 <span className="meta-item">
-                  <Calendar />
-                  <span>Inicio: 15 de diciembre de 2026</span>
+                  <GraduationCap className="icon" />
+                  <span>Licencias educativas</span>
                 </span>
                 <span className="meta-item">
-                  <Award />
-                  <span>Inversión: S/ 450 mensuales</span>
+                  <Certificate className="icon" />
+                  <span>Certificación especializada</span>
                 </span>
               </div>
             </div>
@@ -725,13 +725,18 @@ export default function AcademiaPage() {
                 href="/docs/Brochure-Digimoda.pdf"
                 download="Brochure DIGIMODA 360 ACADEMY.pdf"
               >
-                <Download />
+                <Download className="icon" />
                 <span>Descargar brochure</span>
               </BtnDownloadPdf>
 
-              <BtnOutlineOnBlue to="/contacto">
+              <BtnOutlineOnBlue
+                as="a"
+                href="https://DIGIMODA360.q10.com/Preinscripcion"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <span>Preinscribirme</span>
-                <ArrowRight size={18} />
+                <ArrowRight size={18} className="icon" />
               </BtnOutlineOnBlue>
 
               <BtnWhatsapp
@@ -739,7 +744,7 @@ export default function AcademiaPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle size={18} />
+                <FaWhatsapp size={18} className="icon" />
                 <span>Consultar por WhatsApp</span>
               </BtnWhatsapp>
             </div>

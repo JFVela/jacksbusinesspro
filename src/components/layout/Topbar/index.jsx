@@ -1,4 +1,5 @@
-import { MapPin, ExternalLink, MessageCircle } from 'lucide-react'
+import { MapPin, ExternalLink } from 'lucide-react'
+import { FaWhatsapp } from "react-icons/fa";
 import styled from 'styled-components'
 import './style.css'
 
@@ -99,7 +100,7 @@ export default function Topbar() {
             rel="noopener noreferrer"
             className="jbp-topbar__link jbp-topbar__link--whatsapp"
           >
-            <MessageCircle size={22} className="jbp-topbar__icon" />
+            <FaWhatsapp size={22} className="jbp-topbar__icon" />
             <span>WhatsApp +51 931 807 782</span>
           </a>
         </div>

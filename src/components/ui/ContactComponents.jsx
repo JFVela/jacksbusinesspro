@@ -13,6 +13,8 @@ import {
   Sparkles,
   ArrowUpRight,
 } from 'lucide-react'
+import { FaWhatsapp } from "react-icons/fa";
+
 
 import { Contenedor, IconBox, BtnWhatsapp } from '@/components/ui/StyledElements'
 
@@ -216,7 +218,7 @@ export function ContactInfoCard() {
         rel="noopener noreferrer"
         className="w-100"
       >
-        <MessageCircle size={18} />
+        <FaWhatsapp size={18} />
         <span>Escribir por WhatsApp ahora</span>
       </BtnWhatsapp>
     </InfoCardWrapper>

@@ -12,6 +12,7 @@ import {
   MessageCircle,
 } from 'lucide-react'
 import { LazyLoadImage } from 'react-lazy-load-image-component'
+import { FaWhatsapp } from "react-icons/fa";
 
 import {
   Contenedor,
@@ -440,7 +441,7 @@ export default function NosotrosPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MessageCircle size={18} />
+                  <FaWhatsapp size={18} />
                   <span>Hablar por WhatsApp</span>
                 </BtnWhatsapp>
               </div>
